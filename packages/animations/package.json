@@ -1,0 +1,28 @@
+{
+  "name": "@stylio/animations",
+  "version": "0.2.0",
+  "description": "Stylio animations — transitions and keyframe utility classes",
+  "main": "dist/animations.css",
+  "style": "dist/animations.css",
+  "files": ["dist", "src"],
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch",
+    "clean": "rimraf dist",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": ["css", "animations", "transitions", "keyframes", "utility", "lightweight"],
+  "license": "MIT",
+  "author": "Siddheshwar Tekale",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/siddheshwartekale/stylio.git",
+    "directory": "packages/animations"
+  },
+  "homepage": "https://github.com/siddheshwartekale/stylio/tree/master/packages/animations#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": { "@stylio/core": ">=0.1.0" },
+  "devDependencies": { "rimraf": "^5.0.0" }
+}

@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en" class="theme-light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stylio — Demo</title>
+
+  <!-- Import Stylio packages (built CSS) -->
+  <link rel="stylesheet" href="../packages/core/dist/core.css" />
+  <link rel="stylesheet" href="../packages/layouts/dist/layouts.css" />
+  <link rel="stylesheet" href="../packages/colors/dist/colors.css" />
+  <link rel="stylesheet" href="../packages/animations/dist/animations.css" />
+  <style>
+    .demo-section {
+      padding: var(--st-space-6) 0;
+      border-bottom: 1px solid var(--st-border-color);
+    }
+    .color-swatch {
+      width: 3rem;
+      height: 3rem;
+      border-radius: var(--st-border-radius);
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Theme toggle -->
+  <div class="container py-4">
+    <div class="flex justify-between items-center">
+      <h1 class="heading-2">Stylio Demo</h1>
+      <button class="btn btn-outline" onclick="toggleTheme()">Toggle Theme</button>
+    </div>
+  </div>
+
+  <!-- Typography -->
+  <div class="container demo-section">
+    <h2 class="heading-3 mb-4">Typography</h2>
+    <p class="heading-1">Heading 1</p>
+    <p class="heading-2">Heading 2</p>
+    <p class="heading-3">Heading 3</p>
+    <p class="heading-4">Heading 4</p>
+    <p class="heading-5">Heading 5</p>
+    <p class="heading-6">Heading 6</p>
+    <p class="text-body mt-4">Base text — The quick brown fox jumps over the lazy dog.</p>
+    <p class="text-sm text-muted">Small muted text for secondary content.</p>
+    <p class="font-bold text-lg">Bold large text.</p>
+    <p class="font-mono text-sm">Monospace code text</p>
+  </div>
+
+  <!-- Colors -->
+  <div class="container demo-section">
+    <h2 class="heading-3 mb-4">Colors</h2>
+
+    <h3 class="heading-5 mb-2">Text Colors</h3>
+    <div class="flex flex-wrap gap-4 mb-4">
+      <span class="text-primary font-semibold">Primary</span>
+      <span class="text-secondary font-semibold">Secondary</span>
+      <span class="text-success font-semibold">Success / Green</span>
+      <span class="text-warning font-semibold">Warning / Orange</span>
+      <span class="text-caution font-semibold">Caution / Yellow</span>
+      <span class="text-danger font-semibold">Danger / Red</span>
+      <span class="text-info font-semibold">Info / Blue</span>
+      <span class="text-muted font-semibold">Muted</span>
+    </div>
+
+    <h3 class="heading-5 mb-2">Background Colors</h3>
+    <div class="flex flex-wrap gap-2">
+      <div class="p-3 bg-primary text-white">Primary</div>
+      <div class="p-3 bg-secondary text-white">Secondary</div>
+      <div class="p-3 bg-success text-white">Success</div>
+      <div class="p-3 bg-warning text-white">Warning</div>
+      <div class="p-3 bg-danger text-white">Danger</div>
+      <div class="p-3 bg-info text-white">Info</div>
+      <div class="p-3 bg-accent">Accent</div>
+      <div class="p-3 bg-neutral text-white">Neutral</div>
+    </div>
+
+    <h3 class="heading-5 mb-2 mt-4">Light Backgrounds (for alerts)</h3>
+    <div class="flex flex-col gap-2">
+      <div class="p-3 bg-success-light text-success">Success message</div>
+      <div class="p-3 bg-warning-light text-warning">Warning message</div>
+      <div class="p-3 bg-danger-light text-danger">Danger / Error message</div>
+      <div class="p-3 bg-info-light text-info">Info message</div>
+    </div>
+  </div>
+
+  <!-- Buttons -->
+  <div class="container demo-section">
+    <h2 class="heading-3 mb-4">Buttons</h2>
+
+    <div class="flex flex-wrap gap-2 mb-4">
+      <button class="btn btn-primary">Primary</button>
+      <button class="btn btn-secondary">Secondary</button>
+      <button class="btn btn-accent">Accent</button>
+      <button class="btn btn-success">Success</button>
+      <button class="btn btn-warning">Warning</button>
+      <button class="btn btn-danger">Danger</button>
+      <button class="btn btn-info">Info</button>
+      <button class="btn btn-neutral">Neutral</button>
+    </div>
+
+    <div class="flex flex-wrap gap-2 mb-4">
+      <button class="btn btn-outline">Outline</button>
+      <button class="btn btn-outline-primary">Outline Primary</button>
+      <button class="btn btn-outline-danger">Outline Danger</button>
+      <button class="btn btn-ghost">Ghost</button>
+    </div>
+
+    <div class="flex flex-wrap gap-2 items-center mb-4">
+      <button class="btn btn-primary btn-xs">XS</button>
+      <button class="btn btn-primary btn-sm">Small</button>
+      <button class="btn btn-primary">Default</button>
+      <button class="btn btn-primary btn-lg">Large</button>
+      <button class="btn btn-primary btn-xl">XL</button>
+    </div>
+
+    <div class="flex gap-2">
+      <button class="btn btn-primary btn-pill">Pill Shape</button>
+      <button class="btn btn-primary" disabled>Disabled</button>
+    </div>
+  </div>
+
+  <!-- Forms -->
+  <div class="container demo-section">
+    <h2 class="heading-3 mb-4">Forms</h2>
+    <div class="grid grid-cols-1 md-grid-cols-2 gap-x-6 gap-y-4" style="max-width: 600px;">
+      <div class="form-group">
+        <label class="label label-required">Full Name</label>
+        <input class="input" type="text" placeholder="John Doe" />
+      </div>
+      <div class="form-group">
+        <label class="label">Email</label>
+        <input class="input" type="email" placeholder="john@example.com" />
+        <span class="form-helper">We'll never share your email.</span>
+      </div>
+      <div class="form-group">
+        <label class="label">Error State</label>
+        <input class="input input-error" type="text" value="bad input" />
+        <span class="form-error">This field is invalid.</span>
+      </div>
+      <div class="form-group">
+        <label class="label">Select</label>
+        <select class="input">
+          <option>Option 1</option>
+          <option>Option 2</option>
+          <option>Option 3</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Layout -->
+  <div class="container demo-section">
+    <h2 class="heading-3 mb-4">Responsive Grid</h2>
+    <div class="grid grid-cols-1 sm-grid-cols-2 md-grid-cols-3 lg-grid-cols-4 gap-4">
+      <div class="p-4 bg-surface shadow-sm text-center">1</div>
+      <div class="p-4 bg-surface shadow-sm text-center">2</div>
+      <div class="p-4 bg-surface shadow-sm text-center">3</div>
+      <div class="p-4 bg-surface shadow-sm text-center">4</div>
+      <div class="p-4 bg-surface shadow-sm text-center">5</div>
+      <div class="p-4 bg-surface shadow-sm text-center">6</div>
+      <div class="p-4 bg-surface shadow-sm text-center">7</div>
+      <div class="p-4 bg-surface shadow-sm text-center">8</div>
+    </div>
+  </div>
+
+  <!-- Shadows -->
+  <div class="container demo-section">
+    <h2 class="heading-3 mb-4">Shadows</h2>
+    <div class="flex flex-wrap gap-6">
+      <div class="p-4 bg-elevated shadow-xs">XS</div>
+      <div class="p-4 bg-elevated shadow-sm">SM</div>
+      <div class="p-4 bg-elevated shadow">Default</div>
+      <div class="p-4 bg-elevated shadow-md">MD</div>
+      <div class="p-4 bg-elevated shadow-lg">LG</div>
+      <div class="p-4 bg-elevated shadow-xl">XL</div>
+    </div>
+  </div>
+
+  <!-- Animations -->
+  <div class="container demo-section">
+    <h2 class="heading-3 mb-4">Animations</h2>
+    <div class="flex flex-wrap gap-4">
+      <div class="p-4 bg-primary text-white animate-fade-in">Fade In</div>
+      <div class="p-4 bg-secondary text-white animate-slide-up">Slide Up</div>
+      <div class="p-4 bg-accent animate-pulse">Pulse</div>
+      <div class="p-4 bg-success text-white animate-bounce">Bounce</div>
+      <button class="btn btn-primary transition-transform hover-lift">Hover Lift</button>
+      <button class="btn btn-danger transition-transform hover-grow">Hover Grow</button>
+    </div>
+  </div>
+
+  <!-- Spacing -->
+  <div class="container demo-section">
+    <h2 class="heading-3 mb-4">Spacing</h2>
+    <div class="flex flex-col gap-2">
+      <div class="bg-info-light p-1"><code class="font-mono text-sm">.p-1</code></div>
+      <div class="bg-info-light p-2"><code class="font-mono text-sm">.p-2</code></div>
+      <div class="bg-info-light p-4"><code class="font-mono text-sm">.p-4</code></div>
+      <div class="bg-info-light p-6"><code class="font-mono text-sm">.p-6</code></div>
+      <div class="bg-info-light p-8"><code class="font-mono text-sm">.p-8</code></div>
+    </div>
+  </div>
+
+  <!-- Semantic Layouts -->
+  <div class="container demo-section">
+    <h2 class="heading-3 mb-4">Semantic Layouts</h2>
+
+    <h3 class="heading-5 mb-2">Stack</h3>
+    <div class="stack bg-surface p-4 rounded-lg mb-6">
+      <div class="p-3 bg-info-light rounded">Item 1</div>
+      <div class="p-3 bg-info-light rounded">Item 2</div>
+      <div class="p-3 bg-info-light rounded">Item 3</div>
+    </div>
+
+    <h3 class="heading-5 mb-2">Cluster</h3>
+    <div class="cluster mb-6">
+      <span class="badge-primary">HTML</span>
+      <span class="badge-secondary">CSS</span>
+      <span class="badge-success">JavaScript</span>
+      <span class="badge-info">TypeScript</span>
+      <span class="badge-warning">SCSS</span>
+      <span class="badge-neutral">Markdown</span>
+    </div>
+
+    <h3 class="heading-5 mb-2">Auto Grid</h3>
+    <div class="auto-grid mb-6">
+      <div class="p-4 surface-raised text-center">Card 1</div>
+      <div class="p-4 surface-raised text-center">Card 2</div>
+      <div class="p-4 surface-raised text-center">Card 3</div>
+      <div class="p-4 surface-raised text-center">Card 4</div>
+    </div>
+
+    <h3 class="heading-5 mb-2">Switcher</h3>
+    <div class="switcher mb-6">
+      <div class="p-4 bg-surface rounded">Panel A</div>
+      <div class="p-4 bg-surface rounded">Panel B</div>
+      <div class="p-4 bg-surface rounded">Panel C</div>
+    </div>
+
+    <h3 class="heading-5 mb-2">Sidebar Layout</h3>
+    <div class="with-sidebar mb-6">
+      <aside class="p-4 bg-surface rounded">Sidebar (fixed)</aside>
+      <main class="p-4 bg-elevated rounded shadow-sm">Main content (fills remaining space)</main>
+    </div>
+
+    <h3 class="heading-5 mb-2">Reel (horizontal scroll)</h3>
+    <div class="reel mb-6" style="--st-space-4: 1rem;">
+      <div class="p-4 bg-primary text-white rounded" style="min-width: 200px;">Slide 1</div>
+      <div class="p-4 bg-secondary text-white rounded" style="min-width: 200px;">Slide 2</div>
+      <div class="p-4 bg-accent rounded" style="min-width: 200px;">Slide 3</div>
+      <div class="p-4 bg-success text-white rounded" style="min-width: 200px;">Slide 4</div>
+      <div class="p-4 bg-info text-white rounded" style="min-width: 200px;">Slide 5</div>
+    </div>
+  </div>
+
+  <!-- Semantic Colors & States -->
+  <div class="container demo-section">
+    <h2 class="heading-3 mb-4">Semantic Colors & States</h2>
+
+    <h3 class="heading-5 mb-2">Alerts</h3>
+    <div class="stack-sm mb-6">
+      <div class="alert-success">✓ Operation completed successfully.</div>
+      <div class="alert-danger">✕ Something went wrong. Please try again.</div>
+      <div class="alert-warning">⚠ Please review your changes before saving.</div>
+      <div class="alert-info">ℹ Here's some useful information for you.</div>
+      <div class="alert-caution">⚡ Proceed with caution.</div>
+    </div>
+
+    <h3 class="heading-5 mb-2">Badges (Solid)</h3>
+    <div class="cluster mb-4">
+      <span class="badge-primary">Primary</span>
+      <span class="badge-secondary">Secondary</span>
+      <span class="badge-accent">Accent</span>
+      <span class="badge-success">Success</span>
+      <span class="badge-danger">Danger</span>
+      <span class="badge-warning">Warning</span>
+      <span class="badge-info">Info</span>
+      <span class="badge-neutral">Neutral</span>
+    </div>
+
+    <h3 class="heading-5 mb-2">Badges (Soft)</h3>
+    <div class="cluster mb-4">
+      <span class="badge-soft-primary">Draft</span>
+      <span class="badge-soft-secondary">Review</span>
+      <span class="badge-soft-success">Approved</span>
+      <span class="badge-soft-danger">Rejected</span>
+      <span class="badge-soft-warning">Pending</span>
+      <span class="badge-soft-info">Info</span>
+    </div>
+
+    <h3 class="heading-5 mb-2">Status Indicators</h3>
+    <div class="cluster mb-4">
+      <span><span class="status-online"></span> Online</span>
+      <span><span class="status-offline"></span> Offline</span>
+      <span><span class="status-busy"></span> Busy</span>
+      <span><span class="status-away"></span> Away</span>
+      <span><span class="status-dnd"></span> Do Not Disturb</span>
+    </div>
+
+    <h3 class="heading-5 mb-2">Highlights</h3>
+    <p class="mb-4">
+      Default <span class="highlight">highlight</span>,
+      <span class="highlight-success">success</span>,
+      <span class="highlight-danger">danger</span>, and
+      <span class="highlight-info">info</span> highlights.
+    </p>
+
+    <h3 class="heading-5 mb-2">Gradient Backgrounds</h3>
+    <div class="grid grid-cols-1 sm-grid-cols-2 md-grid-cols-3 gap-4 mb-4">
+      <div class="gradient-primary p-4 rounded-lg text-center">Primary</div>
+      <div class="gradient-secondary p-4 rounded-lg text-center">Secondary</div>
+      <div class="gradient-sunset p-4 rounded-lg text-center">Sunset</div>
+      <div class="gradient-ocean p-4 rounded-lg text-center">Ocean</div>
+      <div class="gradient-forest p-4 rounded-lg text-center">Forest</div>
+      <div class="gradient-midnight p-4 rounded-lg text-center">Midnight</div>
+    </div>
+
+    <h3 class="heading-5 mb-2">Surface Variants</h3>
+    <div class="grid grid-cols-1 md-grid-cols-3 gap-4 mb-4">
+      <div class="surface-raised p-4">Raised Surface</div>
+      <div class="surface-sunken p-4">Sunken Surface</div>
+      <div class="surface-interactive p-4">Interactive (hover me)</div>
+    </div>
+
+    <h3 class="heading-5 mb-2">Dividers</h3>
+    <div class="mb-4">
+      <p class="text-sm text-muted mb-2">Default:</p>
+      <hr class="divider" />
+      <p class="text-sm text-muted mb-2">Strong:</p>
+      <hr class="divider-strong" />
+      <p class="text-sm text-muted mb-2">Dashed:</p>
+      <hr class="divider-dashed" />
+      <p class="text-sm text-muted">Vertical: Left <span class="divider-vertical"></span> Right</p>
+    </div>
+  </div>
+
+  <!-- Semantic Typography -->
+  <div class="container demo-section">
+    <h2 class="heading-3 mb-4">Semantic Typography</h2>
+
+    <h3 class="heading-5 mb-2">Display Headings</h3>
+    <div class="mb-6">
+      <p class="display-1">Display 1</p>
+      <p class="display-2">Display 2</p>
+      <p class="display-3">Display 3</p>
+    </div>
+
+    <h3 class="heading-5 mb-2">Lead & Subtitle</h3>
+    <div class="mb-6">
+      <span class="overline">Featured Article</span>
+      <h4 class="heading-3">Article Title</h4>
+      <p class="subtitle">A subtitle that provides more context</p>
+      <p class="lead">This is a lead paragraph — slightly larger and muted for introductions.</p>
+      <p class="caption">Caption: Additional context for figures or images.</p>
+    </div>
+
+    <h3 class="heading-5 mb-2">Keyboard Keys & Inline Code</h3>
+    <p class="mb-4">
+      Press <kbd class="kbd">Ctrl</kbd> + <kbd class="kbd">Shift</kbd> + <kbd class="kbd">P</kbd> to open palette.
+      Use the <code class="code">console.log()</code> method to debug.
+    </p>
+
+    <h3 class="heading-5 mb-2">Blockquote</h3>
+    <blockquote class="blockquote mb-4">Design is not just what it looks like and feels like. Design is how it works. — Steve Jobs</blockquote>
+
+    <h3 class="heading-5 mb-2">Checklist</h3>
+    <ul class="list-check mb-4">
+      <li>Semantic layout primitives</li>
+      <li>Contextual color states</li>
+      <li>Typography system</li>
+      <li>Responsive utilities</li>
+    </ul>
+
+    <h3 class="heading-5 mb-2">Prose (formatted content)</h3>
+    <article class="prose mb-4">
+      <h4>What is Stylio?</h4>
+      <p>Stylio is a <strong>lightweight CSS utility library</strong> designed to work alongside any framework. It provides <a href="#">semantic classes</a> that make building UIs intuitive.</p>
+      <ul>
+        <li>Zero side effects</li>
+        <li>Framework-agnostic</li>
+        <li>Theme-aware</li>
+      </ul>
+      <blockquote>The best library is the one you forget is there.</blockquote>
+      <p>Use <code>st-</code> prefixed classes for isolation, or go unprefixed for cleaner markup.</p>
+    </article>
+  </div>
+
+  <!-- Raw HTML Tags (no classes) -->
+  <div class="container demo-section">
+    <h2 class="heading-3 mb-4">Raw HTML5 — No Classes Applied</h2>
+    <p class="text-muted mb-4">Every HTML5 element below has zero Stylio classes. This proves Stylio never touches your existing markup — all styling is opt-in.</p>
+
+    <!-- Headings -->
+    <h1>h1 — Heading Level 1</h1>
+    <h2>h2 — Heading Level 2</h2>
+    <h3>h3 — Heading Level 3</h3>
+    <h4>h4 — Heading Level 4</h4>
+    <h5>h5 — Heading Level 5</h5>
+    <h6>h6 — Heading Level 6</h6>
+
+    <!-- Text content -->
+    <p>A paragraph element. The quick brown fox jumps over the lazy dog.</p>
+    <address>123 Example Street, City, Country — address element</address>
+    <blockquote>This is a blockquote element with a quoted passage.</blockquote>
+    <pre>Pre-formatted text block.
+    Preserves    whitespace    and
+    line breaks.</pre>
+    <figure>
+      <figcaption>A figcaption inside a figure element.</figcaption>
+    </figure>
+    <hr />
+    <div>A plain div element.</div>
+    <span>A plain span element.</span>
+
+    <!-- Lists -->
+    <ul>
+      <li>Unordered list item 1</li>
+      <li>Unordered list item 2</li>
+      <li>Unordered list item 3</li>
+    </ul>
+    <ol>
+      <li>Ordered list item 1</li>
+      <li>Ordered list item 2</li>
+      <li>Ordered list item 3</li>
+    </ol>
+    <dl>
+      <dt>Definition term</dt>
+      <dd>Definition description</dd>
+      <dt>Another term</dt>
+      <dd>Another description</dd>
+    </dl>
+
+    <!-- Inline text semantics -->
+    <p>
+      <a href="#">Anchor link</a> |
+      <abbr title="Abbreviation">ABBR</abbr> |
+      <b>Bold (b)</b> |
+      <strong>Strong</strong> |
+      <i>Italic (i)</i> |
+      <em>Emphasis (em)</em> |
+      <u>Underline (u)</u> |
+      <s>Strikethrough (s)</s> |
+      <del>Deleted (del)</del> |
+      <ins>Inserted (ins)</ins> |
+      <small>Small text</small> |
+      <sub>Subscript</sub> |
+      <sup>Superscript</sup> |
+      <mark>Marked/highlighted</mark> |
+      <code>Inline code</code> |
+      <kbd>Kbd input</kbd> |
+      <samp>Sample output</samp> |
+      <var>Variable</var> |
+      <cite>Citation</cite> |
+      <q>Inline quote (q)</q> |
+      <dfn>Definition (dfn)</dfn> |
+      <time datetime="2026-05-30">May 30, 2026 (time)</time> |
+      <data value="42">Data element (42)</data> |
+      <span>Span</span> |
+      <br />
+      <bdo dir="rtl">Right-to-left (bdo)</bdo> |
+      <bdi>Bi-directional isolate (bdi)</bdi> |
+      <wbr />Word<wbr />Break<wbr />Opportunity
+    </p>
+
+    <!-- Table -->
+    <table>
+      <caption>Table caption</caption>
+      <colgroup>
+        <col />
+        <col />
+        <col />
+      </colgroup>
+      <thead>
+        <tr><th>Name</th><th>Role</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Alice</td><td>Developer</td><td>Active</td></tr>
+        <tr><td>Bob</td><td>Designer</td><td>Inactive</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><td colspan="3">Table footer</td></tr>
+      </tfoot>
+    </table>
+
+    <!-- Forms -->
+    <form>
+      <fieldset>
+        <legend>Fieldset with legend</legend>
+
+        <label>Text input:</label><br />
+        <input type="text" placeholder="type=text" /><br /><br />
+
+        <label>Email:</label><br />
+        <input type="email" placeholder="type=email" /><br /><br />
+
+        <label>Password:</label><br />
+        <input type="password" placeholder="type=password" /><br /><br />
+
+        <label>Number:</label><br />
+        <input type="number" value="42" /><br /><br />
+
+        <label>Tel:</label><br />
+        <input type="tel" placeholder="type=tel" /><br /><br />
+
+        <label>URL:</label><br />
+        <input type="url" placeholder="type=url" /><br /><br />
+
+        <label>Search:</label><br />
+        <input type="search" placeholder="type=search" /><br /><br />
+
+        <label>Date:</label><br />
+        <input type="date" /><br /><br />
+
+        <label>Datetime-local:</label><br />
+        <input type="datetime-local" /><br /><br />
+
+        <label>Month:</label><br />
+        <input type="month" /><br /><br />
+
+        <label>Week:</label><br />
+        <input type="week" /><br /><br />
+
+        <label>Time:</label><br />
+        <input type="time" /><br /><br />
+
+        <label>Color:</label><br />
+        <input type="color" value="#2563eb" /><br /><br />
+
+        <label>Range:</label><br />
+        <input type="range" min="0" max="100" value="50" /><br /><br />
+
+        <label>File:</label><br />
+        <input type="file" /><br /><br />
+
+        <label>Checkbox:</label><br />
+        <input type="checkbox" /> Option A
+        <input type="checkbox" /> Option B<br /><br />
+
+        <label>Radio:</label><br />
+        <input type="radio" name="raw-radio" /> Choice 1
+        <input type="radio" name="raw-radio" /> Choice 2<br /><br />
+
+        <label>Select:</label><br />
+        <select>
+          <optgroup label="Group 1">
+            <option>Option A</option>
+            <option>Option B</option>
+          </optgroup>
+          <optgroup label="Group 2">
+            <option>Option C</option>
+            <option>Option D</option>
+          </optgroup>
+        </select><br /><br />
+
+        <label>Datalist:</label><br />
+        <input list="browsers" placeholder="Choose a browser" />
+        <datalist id="browsers">
+          <option value="Chrome"></option>
+          <option value="Firefox"></option>
+          <option value="Safari"></option>
+          <option value="Edge"></option>
+        </datalist><br /><br />
+
+        <label>Textarea:</label><br />
+        <textarea rows="3" placeholder="Plain textarea"></textarea><br /><br />
+
+        <label>Output:</label><br />
+        <output>Result: 42</output><br /><br />
+
+        <label>Progress:</label><br />
+        <progress value="70" max="100"></progress><br /><br />
+
+        <label>Meter:</label><br />
+        <meter value="0.7" min="0" max="1">70%</meter><br /><br />
+
+        <button type="button">Button (type=button)</button>
+        <button type="submit">Button (type=submit)</button>
+        <button type="reset">Button (type=reset)</button>
+        <input type="button" value="Input button" />
+        <input type="submit" value="Input submit" />
+        <input type="reset" value="Input reset" />
+      </fieldset>
+    </form>
+
+    <!-- Interactive elements -->
+    <details>
+      <summary>Details / Summary element (click to expand)</summary>
+      <p>Hidden content revealed on click. No Stylio styles applied.</p>
+    </details>
+
+    <dialog open>This is an open dialog element.</dialog>
+
+    <!-- Media & Embedded -->
+    <br /><br />
+    <picture>
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='100'%3E%3Crect fill='%23ddd' width='200' height='100'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23666'%3Eimg/picture%3C/text%3E%3C/svg%3E" alt="Placeholder image" />
+    </picture>
+
+    <br /><br />
+    <audio controls>
+      <source src="" type="audio/mpeg" />
+      Audio element (no source)
+    </audio>
+
+    <br /><br />
+    <video controls width="200" height="120">
+      <source src="" type="video/mp4" />
+      Video element (no source)
+    </video>
+
+    <br /><br />
+    <canvas width="200" height="60" style="border:1px solid #ccc;">Canvas element</canvas>
+
+    <br /><br />
+    <iframe src="about:blank" width="200" height="60" title="Empty iframe"></iframe>
+
+    <!-- Semantic / Sectioning -->
+    <br /><br />
+    <header>Header element</header>
+    <nav>Nav element — <a href="#">Link 1</a> | <a href="#">Link 2</a></nav>
+    <main>Main element content</main>
+    <article>
+      <header>Article header</header>
+      <p>Article paragraph content.</p>
+      <footer>Article footer</footer>
+    </article>
+    <section>Section element content</section>
+    <aside>Aside element content</aside>
+    <footer>Footer element</footer>
+
+    <!-- Ruby (East Asian typography) -->
+    <p>
+      Ruby annotation:
+      <ruby>漢<rp>(</rp><rt>kan</rt><rp>)</rp></ruby>
+      <ruby>字<rp>(</rp><rt>ji</rt><rp>)</rp></ruby>
+    </p>
+
+    <!-- Template & Slot (rendered empty) -->
+    <template><p>Template content (not rendered)</p></template>
+  </div>
+
+  <div class="container py-8 text-center text-muted text-sm">
+    Stylio v0.2.0 — Lightweight, framework-agnostic CSS utility library
+  </div>
+
+  <script>
+    function toggleTheme() {
+      const html = document.documentElement;
+      if (html.classList.contains('theme-dark')) {
+        html.classList.remove('theme-dark');
+        html.classList.add('theme-light');
+      } else {
+        html.classList.remove('theme-light');
+        html.classList.add('theme-dark');
+      }
+    }
+  </script>
+</body>
+</html>

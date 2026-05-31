@@ -1,0 +1,27 @@
+{
+  "name": "@stylio/tokens",
+  "version": "0.2.0",
+  "description": "Stylio design tokens — JS/JSON export of all design tokens for JS frameworks",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "files": ["dist", "src"],
+  "scripts": {
+    "build": "node scripts/build.js",
+    "clean": "rimraf dist",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": ["css", "design-tokens", "variables", "theme", "javascript", "typescript"],
+  "license": "MIT",
+  "author": "Siddheshwar Tekale",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/siddheshwartekale/stylio.git",
+    "directory": "packages/tokens"
+  },
+  "homepage": "https://github.com/siddheshwartekale/stylio/tree/master/packages/tokens#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": { "rimraf": "^5.0.0" }
+}

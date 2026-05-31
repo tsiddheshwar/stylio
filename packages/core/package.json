@@ -1,0 +1,29 @@
+{
+  "name": "@stylio/core",
+  "version": "0.2.0",
+  "description": "Stylio core — Theme engine, CSS variables, typography, buttons, and forms",
+  "main": "dist/core.css",
+  "style": "dist/core.css",
+  "files": ["dist", "src"],
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch",
+    "clean": "rimraf dist",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": ["css", "utility", "theme", "dark-mode", "typography", "buttons", "forms", "lightweight"],
+  "license": "MIT",
+  "author": "Siddheshwar Tekale",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/siddheshwartekale/stylio.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/siddheshwartekale/stylio/tree/master/packages/core#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "rimraf": "^5.0.0"
+  }
+}

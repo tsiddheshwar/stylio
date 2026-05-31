@@ -1,0 +1,28 @@
+{
+  "name": "@stylio/layouts",
+  "version": "0.2.0",
+  "description": "Stylio layouts — CSS Grid, Flexbox, containers, spacing utilities, responsive breakpoints",
+  "main": "dist/layouts.css",
+  "style": "dist/layouts.css",
+  "files": ["dist", "src"],
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch",
+    "clean": "rimraf dist",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": ["css", "grid", "flexbox", "layout", "responsive", "utility", "lightweight"],
+  "license": "MIT",
+  "author": "Siddheshwar Tekale",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/siddheshwartekale/stylio.git",
+    "directory": "packages/layouts"
+  },
+  "homepage": "https://github.com/siddheshwartekale/stylio/tree/master/packages/layouts#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": { "@stylio/core": ">=0.1.0" },
+  "devDependencies": { "rimraf": "^5.0.0" }
+}

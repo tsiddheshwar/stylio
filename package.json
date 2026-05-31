@@ -1,0 +1,28 @@
+{
+  "name": "stylio",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Stylio — a lightweight, framework-agnostic CSS utility library with theme support",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "clean": "turbo run clean",
+    "lint": "turbo run lint",
+    "publish:all": "npm run build && pnpm -r publish --access public",
+    "publish:dry": "npm run build && pnpm -r publish --access public --dry-run"
+  },
+  "devDependencies": {
+    "turbo": "^2.0.0",
+    "postcss": "^8.4.38",
+    "postcss-import": "^16.1.0",
+    "postcss-preset-env": "^9.5.0",
+    "cssnano": "^7.0.0",
+    "sass": "^1.77.0",
+    "vite": "^5.4.0",
+    "concurrently": "^8.2.0"
+  },
+  "packageManager": "pnpm@9.1.0",
+  "engines": {
+    "node": ">=18"
+  }
+}
