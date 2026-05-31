@@ -10,44 +10,58 @@ Works everywhere: Angular, React, Vue, Svelte, SPFx, static HTML — any UI fram
 - **Dual-class output** — Every class is available both prefixed (`.st-btn`) and unprefixed (`.btn`). Use `st-` for guaranteed Stylio styles; use unprefixed when you want browser/cascade to decide.
 - **No conflicts** — The `st-` prefix (e.g., `.st-btn`, `.st-p-4`, `.st-flex`) safely coexists with Bootstrap, Tailwind, or any other library.
 - **No learning curve** — Class names are intuitive: `.st-text-red`, `.st-bg-primary`, `.st-flex`, `.st-p-4`, `.st-shadow-lg`.
-- **Lightweight** — Import only what you need. Each package is independent.
+- **Lightweight** — Import only what you need, or grab the full bundle.
 - **Theme-aware** — Light/dark theme out of the box via OS preference, CSS class, or data attribute.
 - **All browsers** — Uses CSS custom properties with sensible defaults. No JS runtime needed.
 - **Overridable** — Every design token is a CSS variable you can override.
 
-## Packages
+## Install
 
-| Package | Contents | Install |
-|---------|----------|---------|
-| `@stylio/core` | CSS variables, themes, typography, buttons, forms | `npm i @stylio/core` |
-| `@stylio/layouts` | Grid, flexbox, containers, spacing, display utilities | `npm i @stylio/layouts` |
-| `@stylio/colors` | Text, background, border colors + shadows | `npm i @stylio/colors` |
-| `@stylio/animations` | Transitions & keyframe animations | `npm i @stylio/animations` |
-| `@stylio/tokens` | Design tokens as JS/JSON for frameworks | `npm i @stylio/tokens` |
+```bash
+npm install stylio
+```
+
+## What's Included
+
+| Module | Contents | Import |
+|--------|----------|--------|
+| Full bundle | Everything below combined | `stylio` |
+| Core | CSS variables, themes, typography, buttons, forms | `stylio/core` |
+| Layouts | Grid, flexbox, containers, spacing, display utilities | `stylio/layouts` |
+| Colors | Text, background, border colors + shadows | `stylio/colors` |
+| Animations | Transitions & keyframe animations | `stylio/animations` |
+| Tokens | Design tokens as JS/JSON for frameworks | `stylio/tokens` |
 
 ## Quick Start
 
 ### Static HTML / CDN
 
 ```html
-<link rel="stylesheet" href="https://unpkg.com/@stylio/core/dist/core.css" />
-<link rel="stylesheet" href="https://unpkg.com/@stylio/layouts/dist/layouts.css" />
-<link rel="stylesheet" href="https://unpkg.com/@stylio/colors/dist/colors.css" />
-<link rel="stylesheet" href="https://unpkg.com/@stylio/animations/dist/animations.css" />
+<!-- Full bundle (recommended) -->
+<link rel="stylesheet" href="https://unpkg.com/stylio/dist/stylio.css" />
+
+<!-- Or pick individual modules -->
+<link rel="stylesheet" href="https://unpkg.com/stylio/dist/core.css" />
+<link rel="stylesheet" href="https://unpkg.com/stylio/dist/layouts.css" />
+<link rel="stylesheet" href="https://unpkg.com/stylio/dist/colors.css" />
+<link rel="stylesheet" href="https://unpkg.com/stylio/dist/animations.css" />
 ```
 
 ### npm (any framework)
 
 ```bash
-npm install @stylio/core @stylio/layouts @stylio/colors @stylio/animations
+npm install stylio
 ```
 
 ```css
-/* In your global CSS or main entry file */
-@import '@stylio/core/dist/core.css';
-@import '@stylio/layouts/dist/layouts.css';
-@import '@stylio/colors/dist/colors.css';
-@import '@stylio/animations/dist/animations.css';
+/* Full bundle — everything in one import */
+@import 'stylio';
+
+/* Or pick only what you need */
+@import 'stylio/core';
+@import 'stylio/layouts';
+@import 'stylio/colors';
+@import 'stylio/animations';
 ```
 
 ## Dual-Class System
@@ -130,7 +144,7 @@ Colors have multiple names for convenience:
 | Yellow | `.st-text-yellow`, `.st-text-caution` |
 | Green | `.st-text-green`, `.st-text-success` |
 | Blue | `.st-text-blue`, `.st-text-info` |
-| Purple | `.st-text-purple`, `.st-text-secondary` |
+| Teal | `.st-text-teal`, `.st-text-secondary` |
 
 Same aliases work for `.st-bg-*` and `.st-border-*` classes.
 
@@ -155,39 +169,40 @@ Same aliases work for `.st-bg-*` and `.st-border-*` classes.
 
 ## Installation Guide
 
-### Option 1: Install Everything
+### Option 1: Full Bundle (Recommended)
 
 ```bash
-npm install @stylio/core @stylio/layouts @stylio/colors @stylio/animations
+npm install stylio
 ```
 
 Then import in your app entry point:
 
 ```css
-@import '@stylio/core/dist/core.css';
-@import '@stylio/layouts/dist/layouts.css';
-@import '@stylio/colors/dist/colors.css';
-@import '@stylio/animations/dist/animations.css';
+@import 'stylio';
 ```
 
 ### Option 2: Pick Only What You Need
 
-```bash
-# Minimum recommended setup
-npm install @stylio/core @stylio/layouts
+```css
+@import 'stylio/core';      /* always required — provides CSS variables */
+@import 'stylio/layouts';   /* grid, flexbox, spacing */
+@import 'stylio/colors';    /* color utilities */
+@import 'stylio/animations'; /* transitions & keyframes */
 ```
-
-> **Note:** `@stylio/core` is always required — it provides the CSS variables that all other packages depend on.
 
 ### Option 3: CDN (No Build Step)
 
 Add directly to any HTML page. No npm, no bundler:
 
 ```html
-<link rel="stylesheet" href="https://unpkg.com/@stylio/core/dist/core.css" />
-<link rel="stylesheet" href="https://unpkg.com/@stylio/layouts/dist/layouts.css" />
-<link rel="stylesheet" href="https://unpkg.com/@stylio/colors/dist/colors.css" />
-<link rel="stylesheet" href="https://unpkg.com/@stylio/animations/dist/animations.css" />
+<!-- Full bundle -->
+<link rel="stylesheet" href="https://unpkg.com/stylio/dist/stylio.css" />
+
+<!-- Or individual modules -->
+<link rel="stylesheet" href="https://unpkg.com/stylio/dist/core.css" />
+<link rel="stylesheet" href="https://unpkg.com/stylio/dist/layouts.css" />
+<link rel="stylesheet" href="https://unpkg.com/stylio/dist/colors.css" />
+<link rel="stylesheet" href="https://unpkg.com/stylio/dist/animations.css" />
 ```
 
 ### Framework-Specific Setup
@@ -196,10 +211,7 @@ Add directly to any HTML page. No npm, no bundler:
 
 ```jsx
 // app/layout.tsx or index.tsx
-import '@stylio/core/dist/core.css';
-import '@stylio/layouts/dist/layouts.css';
-import '@stylio/colors/dist/colors.css';
-import '@stylio/animations/dist/animations.css';
+import 'stylio';
 
 export default function App() {
   return <button className="st-btn st-btn-primary">Click me</button>;
@@ -212,10 +224,7 @@ export default function App() {
 // angular.json → styles array
 {
   "styles": [
-    "node_modules/@stylio/core/dist/core.css",
-    "node_modules/@stylio/layouts/dist/layouts.css",
-    "node_modules/@stylio/colors/dist/colors.css",
-    "node_modules/@stylio/animations/dist/animations.css"
+    "node_modules/stylio/dist/stylio.css"
   ]
 }
 ```
@@ -229,10 +238,7 @@ export default function App() {
 
 ```js
 // main.js or main.ts
-import '@stylio/core/dist/core.css';
-import '@stylio/layouts/dist/layouts.css';
-import '@stylio/colors/dist/colors.css';
-import '@stylio/animations/dist/animations.css';
+import 'stylio';
 ```
 
 ```html
@@ -248,9 +254,7 @@ import '@stylio/animations/dist/animations.css';
 
 ```typescript
 // In your web part's onInit or top-level require
-require('@stylio/core/dist/core.css');
-require('@stylio/layouts/dist/layouts.css');
-require('@stylio/colors/dist/colors.css');
+require('stylio');
 ```
 
 #### Svelte / SvelteKit
@@ -258,10 +262,7 @@ require('@stylio/colors/dist/colors.css');
 ```html
 <!-- src/routes/+layout.svelte -->
 <script>
-  import '@stylio/core/dist/core.css';
-  import '@stylio/layouts/dist/layouts.css';
-  import '@stylio/colors/dist/colors.css';
-  import '@stylio/animations/dist/animations.css';
+  import 'stylio';
 </script>
 
 <slot />
@@ -272,12 +273,7 @@ require('@stylio/colors/dist/colors.css');
 ```typescript
 // nuxt.config.ts
 export default defineNuxtConfig({
-  css: [
-    '@stylio/core/dist/core.css',
-    '@stylio/layouts/dist/layouts.css',
-    '@stylio/colors/dist/colors.css',
-    '@stylio/animations/dist/animations.css',
-  ],
+  css: ['stylio'],
 });
 ```
 
@@ -286,10 +282,7 @@ export default defineNuxtConfig({
 ```astro
 ---
 // src/layouts/Layout.astro
-import '@stylio/core/dist/core.css';
-import '@stylio/layouts/dist/layouts.css';
-import '@stylio/colors/dist/colors.css';
-import '@stylio/animations/dist/animations.css';
+import 'stylio';
 ---
 
 <html>
@@ -303,38 +296,28 @@ import '@stylio/animations/dist/animations.css';
 
 ```typescript
 // app/root.tsx
-import '@stylio/core/dist/core.css';
-import '@stylio/layouts/dist/layouts.css';
-import '@stylio/colors/dist/colors.css';
-import '@stylio/animations/dist/animations.css';
+import 'stylio';
 ```
 
 #### SolidJS / SolidStart
 
 ```typescript
 // src/index.tsx or src/root.tsx
-import '@stylio/core/dist/core.css';
-import '@stylio/layouts/dist/layouts.css';
-import '@stylio/colors/dist/colors.css';
-import '@stylio/animations/dist/animations.css';
+import 'stylio';
 ```
 
 #### Qwik / QwikCity
 
 ```typescript
 // src/root.tsx
-import '@stylio/core/dist/core.css';
-import '@stylio/layouts/dist/layouts.css';
-import '@stylio/colors/dist/colors.css';
-import '@stylio/animations/dist/animations.css';
+import 'stylio';
 ```
 
 #### Lit / Web Components
 
 ```javascript
 // Import globally in your app entry point
-import '@stylio/core/dist/core.css';
-import '@stylio/layouts/dist/layouts.css';
+import 'stylio';
 
 // Note: For Shadow DOM components, you'll need to adopt the stylesheet:
 // const sheet = new CSSStyleSheet();
@@ -346,18 +329,12 @@ import '@stylio/layouts/dist/layouts.css';
 
 ```html
 <!-- wwwroot/index.html or Pages/_Host.cshtml -->
-<link rel="stylesheet" href="_content/node_modules/@stylio/core/dist/core.css" />
-<link rel="stylesheet" href="_content/node_modules/@stylio/layouts/dist/layouts.css" />
-<link rel="stylesheet" href="_content/node_modules/@stylio/colors/dist/colors.css" />
-<link rel="stylesheet" href="_content/node_modules/@stylio/animations/dist/animations.css" />
+<link rel="stylesheet" href="_content/node_modules/stylio/dist/stylio.css" />
 ```
 
 Or via CSS import in `wwwroot/css/app.css`:
 ```css
-@import '../../node_modules/@stylio/core/dist/core.css';
-@import '../../node_modules/@stylio/layouts/dist/layouts.css';
-@import '../../node_modules/@stylio/colors/dist/colors.css';
-@import '../../node_modules/@stylio/animations/dist/animations.css';
+@import '../../node_modules/stylio/dist/stylio.css';
 ```
 
 #### WordPress / PHP
@@ -365,14 +342,12 @@ Or via CSS import in `wwwroot/css/app.css`:
 ```php
 // functions.php (after npm install in your theme)
 function enqueue_stylio() {
-  wp_enqueue_style('stylio-core', get_template_directory_uri() . '/node_modules/@stylio/core/dist/core.css');
-  wp_enqueue_style('stylio-layouts', get_template_directory_uri() . '/node_modules/@stylio/layouts/dist/layouts.css');
-  wp_enqueue_style('stylio-colors', get_template_directory_uri() . '/node_modules/@stylio/colors/dist/colors.css');
+  wp_enqueue_style('stylio', get_template_directory_uri() . '/node_modules/stylio/dist/stylio.css');
 }
 add_action('wp_enqueue_scripts', 'enqueue_stylio');
 ```
 
-Or copy the CSS files to your theme's `assets/` folder and reference them directly.
+Or copy `dist/stylio.css` to your theme's `assets/` folder and reference it directly.
 
 ---
 
@@ -642,7 +617,7 @@ Or copy the CSS files to your theme's `assets/` folder and reference them direct
 
 <!-- Gradient backgrounds -->
 <section class="st-gradient-primary st-p-8">Primary → Secondary</section>
-<section class="st-gradient-sunset st-p-8">Orange → Pink → Purple</section>
+<section class="st-gradient-sunset st-p-8">Orange → Pink → Rose</section>
 <section class="st-gradient-ocean st-p-8">Cyan → Blue → Indigo</section>
 
 <!-- Surface variants (for cards) -->
@@ -757,14 +732,10 @@ Or copy the CSS files to your theme's `assets/` folder and reference them direct
 
 For programmatic access in React, Vue, Angular, or any JS code:
 
-```bash
-npm install @stylio/tokens
-```
-
 ```js
-const { colors, spacing, typography, breakpoints } = require('@stylio/tokens');
+// ESM import (recommended)
+import { colors, spacing, typography, breakpoints } from 'stylio/tokens';
 
-// Use in JS/TS
 console.log(colors.primary);      // '#2563eb'
 console.log(colors.danger);       // '#dc2626'
 console.log(spacing[4]);          // '1rem'
@@ -773,8 +744,13 @@ console.log(typography.fontWeight.bold); // 700
 ```
 
 ```js
-// ESM import
-import { colors, spacing } from '@stylio/tokens';
+// CommonJS
+const { colors, spacing } = require('stylio/dist/tokens/index.js');
+```
+
+```js
+// JSON import
+import tokens from 'stylio/tokens/json';
 ```
 
 ---
@@ -846,18 +822,20 @@ a { color: green; }
 ## Development
 
 ```bash
-# Install dependencies (pnpm recommended, npm also works)
-pnpm install
-# or
+# Install dependencies
 npm install
 
-# Build all packages (uses Turborepo)
-pnpm build
-# or
+# Build everything (CSS + tokens)
 npm run build
 
-# Build a single package
-cd packages/core && npx vite build
+# Build CSS only
+npm run build:css
+
+# Build tokens only
+npm run build:tokens
+
+# Watch mode (auto-rebuild on changes)
+npm run dev
 
 # Run demo locally
 cd demo && npx vite
@@ -867,22 +845,29 @@ cd demo && npx vite
 
 ```
 stylio/
-├── packages/
-│   ├── core/          # Variables, themes, base, typography, buttons, forms, accessibility, semantic typography
-│   ├── layouts/       # Grid, flexbox, containers, spacing, borders, sizing, semantic layouts
-│   ├── colors/        # Text, background, border colors, shadows, hover states, semantic states
-│   ├── animations/    # Transitions, keyframe animations, easter eggs
-│   └── tokens/        # Design tokens as JS/JSON (CJS + ESM)
-├── shared/            # Shared SCSS mixins (dual-class system)
-├── demo/              # Demo page showcasing all components
-├── docs/              # Comprehensive usage guide
-└── turbo.json         # Turborepo build config
+├── src/
+│   ├── index.scss        # Full bundle entry point
+│   ├── _mixins.scss      # Shared SCSS mixins (dual-class system)
+│   ├── core/             # Variables, themes, base, typography, buttons, forms
+│   ├── colors/           # Text, background, border colors, shadows, hover states
+│   ├── layouts/          # Grid, flexbox, containers, spacing, borders, sizing
+│   ├── animations/       # Transitions, keyframe animations, easter eggs
+│   └── tokens/           # Design tokens as JS (source)
+├── dist/
+│   ├── stylio.css        # Full bundle
+│   ├── core.css          # Core only
+│   ├── colors.css        # Colors only
+│   ├── layouts.css       # Layouts only
+│   ├── animations.css    # Animations only
+│   └── tokens/           # JS/ESM/JSON/d.ts
+├── scripts/              # Build scripts
+├── demo/                 # Demo page
+└── docs/                 # Usage guide
 ```
 
 ### Requirements
 
 - Node.js >= 18
-- pnpm 9+ (recommended) or npm
 
 ## License
 

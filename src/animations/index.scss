@@ -1,7 +1,8 @@
 // ===================================================================
-// @stylio/animations — Transitions & keyframe utilities
+// Stylio Animations — Transitions & keyframe utilities
 // ===================================================================
 @use 'mixins' as *;
+@use 'easter-eggs';
 
 // === TRANSITION UTILITIES ===
 @include dual('transition-none') { transition: none; }
@@ -59,6 +60,3 @@ $animations: (
     transition: none;
   }
 }
-
-// === EASTER EGGS ===
-@import 'easter-eggs';

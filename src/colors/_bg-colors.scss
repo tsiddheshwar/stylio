@@ -54,4 +54,4 @@ $bg-light-colors: (
 @include dual('bg-yellow') { background-color: var(--st-color-caution); }
 @include dual('bg-green') { background-color: var(--st-color-success); }
 @include dual('bg-blue') { background-color: var(--st-color-info); }
-@include dual('bg-purple') { background-color: var(--st-color-secondary); }
+@include dual('bg-teal') { background-color: var(--st-color-secondary); }

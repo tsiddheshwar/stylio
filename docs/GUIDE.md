@@ -39,36 +39,48 @@ A comprehensive guide to every class, utility, and feature in Stylio.
 ### Install
 
 ```bash
-npm install @stylio/core @stylio/layouts @stylio/colors @stylio/animations
+npm install stylio
 ```
 
 ### Import (pick one method)
 
-**CSS imports (any framework):**
+**Full bundle (recommended):**
 ```css
-@import '@stylio/core/dist/core.css';
-@import '@stylio/layouts/dist/layouts.css';
-@import '@stylio/colors/dist/colors.css';
-@import '@stylio/animations/dist/animations.css';
+@import 'stylio';
+```
+
+**Individual modules:**
+```css
+@import 'stylio/core';
+@import 'stylio/layouts';
+@import 'stylio/colors';
+@import 'stylio/animations';
 ```
 
 **JS imports (React, Vue, Svelte, etc.):**
 ```js
-import '@stylio/core/dist/core.css';
-import '@stylio/layouts/dist/layouts.css';
-import '@stylio/colors/dist/colors.css';
-import '@stylio/animations/dist/animations.css';
+import 'stylio';
+
+// Or individual modules:
+import 'stylio/core';
+import 'stylio/layouts';
+import 'stylio/colors';
+import 'stylio/animations';
 ```
 
 **CDN (no build step):**
 ```html
-<link rel="stylesheet" href="https://unpkg.com/@stylio/core/dist/core.css" />
-<link rel="stylesheet" href="https://unpkg.com/@stylio/layouts/dist/layouts.css" />
-<link rel="stylesheet" href="https://unpkg.com/@stylio/colors/dist/colors.css" />
-<link rel="stylesheet" href="https://unpkg.com/@stylio/animations/dist/animations.css" />
+<!-- Full bundle -->
+<link rel="stylesheet" href="https://unpkg.com/stylio/dist/stylio.css" />
+
+<!-- Or individual modules -->
+<link rel="stylesheet" href="https://unpkg.com/stylio/dist/core.css" />
+<link rel="stylesheet" href="https://unpkg.com/stylio/dist/layouts.css" />
+<link rel="stylesheet" href="https://unpkg.com/stylio/dist/colors.css" />
+<link rel="stylesheet" href="https://unpkg.com/stylio/dist/animations.css" />
 ```
 
-> **Note:** `@stylio/core` is always required — it provides the CSS variables all other packages depend on.
+> **Note:** When importing individual modules, `stylio/core` is always required — it provides the CSS variables all other modules depend on.
 
 ---
 
@@ -331,7 +343,7 @@ Apply `.st-prose` to any content area for beautiful typographic defaults — hea
 ```html
 <!-- Brand -->
 <p class="st-text-primary">Primary blue</p>
-<p class="st-text-secondary">Secondary purple</p>
+<p class="st-text-secondary">Secondary teal</p>
 <p class="st-text-accent">Accent amber</p>
 
 <!-- Semantic -->
@@ -348,7 +360,7 @@ Apply `.st-prose` to any content area for beautiful typographic defaults — hea
 <p class="st-text-orange">Orange (= warning)</p>
 <p class="st-text-green">Green (= success)</p>
 <p class="st-text-blue">Blue (= info)</p>
-<p class="st-text-purple">Purple (= secondary)</p>
+<p class="st-text-teal">Teal (= secondary)</p>
 
 <!-- Gray scale -->
 <p class="st-text-gray-100">...</p>
@@ -469,10 +481,10 @@ Decorative gradient backgrounds for sections and cards:
 ```html
 <section class="st-gradient-primary st-p-8">Primary → Secondary</section>
 <section class="st-gradient-secondary st-p-8">Secondary → Accent</section>
-<section class="st-gradient-sunset st-p-8">Orange → Pink → Purple</section>
+<section class="st-gradient-sunset st-p-8">Orange → Pink → Rose</section>
 <section class="st-gradient-ocean st-p-8">Cyan → Blue → Indigo</section>
 <section class="st-gradient-forest st-p-8">Emerald → Green → Teal</section>
-<section class="st-gradient-midnight st-p-8">Indigo → Purple → Dark</section>
+<section class="st-gradient-midnight st-p-8">Navy → Deep Blue → Blue</section>
 <section class="st-gradient-surface">Subtle bg → surface</section>
 ```
 
@@ -1490,7 +1502,7 @@ document.documentElement.classList.remove('theme-dark', 'theme-light');
 :root {
   /* Brand */
   --st-color-primary: #e11d48;      /* Rose */
-  --st-color-secondary: #8b5cf6;    /* Violet */
+  --st-color-secondary: #0d9488;    /* Teal */
   --st-color-accent: #06b6d4;       /* Cyan */
 
   /* Typography */
@@ -1623,7 +1635,7 @@ Fun effects for creative projects, landing pages, or just making things delightf
 ```html
 <h1 class="st-gradient-text">Primary → Secondary gradient</h1>
 <h1 class="st-gradient-text-warm">Amber → Red gradient</h1>
-<h1 class="st-gradient-text-cool">Cyan → Purple gradient</h1>
+<h1 class="st-gradient-text-cool">Cyan → Sky gradient</h1>
 ```
 
 ### Paper/Notebook
@@ -1711,19 +1723,19 @@ All responsive classes follow: `.st-{breakpoint}-{utility}`
 For programmatic use in frameworks:
 
 ```bash
-npm install @stylio/tokens
+npm install stylio
 ```
 
 ### CommonJS
 
 ```js
-const { colors, darkColors, spacing, typography, breakpoints } = require('@stylio/tokens/src/index.js');
+const { colors, darkColors, spacing, typography, breakpoints } = require('stylio/dist/tokens/index.js');
 ```
 
 ### ES Module
 
 ```js
-import { colors, darkColors, spacing, typography, shadows, breakpoints } from '@stylio/tokens/src/index.mjs';
+import { colors, darkColors, spacing, typography, shadows, breakpoints } from 'stylio/tokens';
 ```
 
 ### Available Exports
@@ -1743,7 +1755,7 @@ import { colors, darkColors, spacing, typography, shadows, breakpoints } from '@
 ### Usage Example
 
 ```jsx
-import { colors, spacing } from '@stylio/tokens/src/index.mjs';
+import { colors, spacing } from 'stylio/tokens';
 
 // Use in styled-components, CSS-in-JS, or config files
 const theme = {
@@ -2053,15 +2065,15 @@ SEMANTIC TYPOGRAPHY
 
 ---
 
-## Package Sizes
+## Bundle Sizes
 
-| Package | Uncompressed | Gzipped |
-|---------|-------------|---------|
-| `@stylio/core` | ~42 KB | ~6.6 KB |
-| `@stylio/layouts` | ~92 KB | ~14 KB |
-| `@stylio/colors` | ~17 KB | ~2.5 KB |
-| `@stylio/animations` | ~8 KB | ~2.2 KB |
-| **Total** | **~159 KB** | **~25 KB** |
+| Module | Uncompressed | Gzipped |
+|--------|-------------|---------|
+| `stylio` (full) | ~224 KB | ~30 KB |
+| `stylio/core` | ~42 KB | ~6.6 KB |
+| `stylio/layouts` | ~92 KB | ~14 KB |
+| `stylio/colors` | ~17 KB | ~2.5 KB |
+| `stylio/animations` | ~8 KB | ~2.2 KB |
 
 > Layouts is largest due to responsive spacing at all breakpoints. Only import what you need!
 

@@ -10,6 +10,8 @@
 
 // Dark theme variable overrides
 @mixin dark-vars {
+  color-scheme: dark;
+
   --st-bg: #0f172a;
   --st-bg-surface: #1e293b;
   --st-bg-elevated: #334155;
@@ -54,6 +56,8 @@
 // === Light theme explicit override ===
 .theme-light,
 [data-theme="light"] {
+  color-scheme: light;
+
   --st-bg: #ffffff;
   --st-bg-surface: #f9fafb;
   --st-bg-elevated: #ffffff;

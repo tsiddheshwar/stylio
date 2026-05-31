@@ -2,6 +2,7 @@
 // BUTTONS — Variants, sizes, states, groups
 // ===================================================================
 @use 'mixins' as *;
+@use 'sass:map';
 
 // --- Base button ---
 @include dual('btn') {
@@ -52,10 +53,10 @@ $btn-variants: (
 
 @each $name, $props in $btn-variants {
   @include dual('btn-#{$name}') {
-    background-color: map-get($props, bg);
-    color: map-get($props, color);
+    background-color: map.get($props, bg);
+    color: map.get($props, color);
   }
-  $hover-bg: map-get($props, hover);
+  $hover-bg: map.get($props, hover);
   @if $hover-bg {
     @include dual-state('btn-#{$name}', hover) {
       background-color: $hover-bg;

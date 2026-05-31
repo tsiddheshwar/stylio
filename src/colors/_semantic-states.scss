@@ -3,6 +3,7 @@
 // Pre-composed contextual classes that combine bg + text + border
 // ===================================================================
 @use 'mixins' as *;
+@use 'sass:map';
 
 // ---------------------------------------------------------------------------
 // ALERTS — Full-width contextual banners/messages
@@ -21,9 +22,9 @@ $alert-variants: (
   @include dual('alert-#{$name}') {
     padding: var(--st-space-3) var(--st-space-4);
     border-radius: var(--st-border-radius);
-    border: 1px solid #{map-get($colors, border)};
-    background-color: #{map-get($colors, bg)};
-    color: #{map-get($colors, text)};
+    border: 1px solid #{map.get($colors, border)};
+    background-color: #{map.get($colors, bg)};
+    color: #{map.get($colors, text)};
     font-size: var(--st-font-size-sm);
     line-height: var(--st-line-height-normal);
   }
@@ -54,8 +55,8 @@ $badge-variants: (
     line-height: 1;
     white-space: nowrap;
     border-radius: var(--st-border-radius-full);
-    background-color: #{map-get($colors, bg)};
-    color: #{map-get($colors, text)};
+    background-color: #{map.get($colors, bg)};
+    color: #{map.get($colors, text)};
   }
 }
 
@@ -79,8 +80,8 @@ $badge-soft-variants: (
     line-height: 1;
     white-space: nowrap;
     border-radius: var(--st-border-radius-full);
-    background-color: #{map-get($colors, bg)};
-    color: #{map-get($colors, text)};
+    background-color: #{map.get($colors, bg)};
+    color: #{map.get($colors, text)};
   }
 }
 
@@ -167,7 +168,7 @@ $badge-soft-variants: (
 }
 
 @include dual('gradient-sunset') {
-  background: linear-gradient(135deg, #f97316, #ec4899, #8b5cf6);
+  background: linear-gradient(135deg, #f97316, #ec4899, #f43f5e);
   color: #ffffff;
 }
 
@@ -182,7 +183,7 @@ $badge-soft-variants: (
 }
 
 @include dual('gradient-midnight') {
-  background: linear-gradient(135deg, #1e1b4b, #312e81, #4338ca);
+  background: linear-gradient(135deg, #0f172a, #1e3a5f, #1d4ed8);
   color: #ffffff;
 }
 

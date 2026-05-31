@@ -1,8 +1,8 @@
 const fs = require('fs');
 const path = require('path');
 
-const src = require('../src/index.js');
-const distDir = path.resolve(__dirname, '..', 'dist');
+const src = require('../src/tokens/index.js');
+const distDir = path.resolve(__dirname, '..', 'dist', 'tokens');
 
 if (!fs.existsSync(distDir)) fs.mkdirSync(distDir, { recursive: true });
 
@@ -20,4 +20,4 @@ fs.writeFileSync(path.join(distDir, 'tokens.json'), JSON.stringify(src, null, 2)
 const dtsLines = Object.keys(src).map(k => `export declare const ${k}: ${typeof src[k] === 'object' ? 'Record<string, any>' : typeof src[k]};`);
 fs.writeFileSync(path.join(distDir, 'index.d.ts'), dtsLines.join('\n') + '\n');
 
-console.log('✓ @stylio/tokens built');
+console.log('✓ tokens built → dist/tokens/');
