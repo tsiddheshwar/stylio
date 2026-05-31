@@ -45,9 +45,9 @@
   "author": "Siddheshwar Tekale",
   "repository": {
     "type": "git",
-    "url": "https://github.com/siddheshwartekale/stylio.git"
+    "url": "https://github.com/tsiddheshwar/stylio.git"
   },
-  "homepage": "https://github.com/siddheshwartekale/stylio#readme",
+  "homepage": "https://github.com/tsiddheshwar/stylio#readme",
   "publishConfig": {
     "access": "public"
   },
